@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Writing - Abdulla Matar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <nav class="blog-nav">
+            <a href="index.html" class="back-link">← Back</a>
+            <h1>Writing</h1>
+        </nav>
+
+        <div class="posts-list" id="posts-list">
+            <!-- Posts loaded via JS -->
+        </div>
+    </div>
+
+    <script>
+        async function loadPosts() {
+            try {
+                const res = await fetch('posts/posts.json');
+                const posts = await res.json();
+                const container = document.getElementById('posts-list');
+
+                posts.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+                container.innerHTML = posts.map(post => `
+                    <a href="msg.html?slug=${post.slug}" class="post-card">
+                        <span class="post-date">${post.date}</span>
+                        <h2 class="post-title">${post.title}</h2>
+                        <p class="post-desc">${post.description}</p>
+                    </a>
+                `).join('');
+            } catch (e) {
+                document.getElementById('posts-list').innerHTML = '<p>No posts yet.</p>';
+            }
+        }
+        loadPosts();
+    </script>
+</body>
+
+</html>

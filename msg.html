@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post - Abdulla Matar</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <nav class="blog-nav">
+            <a href="txt.html" class="back-link">← Writing</a>
+            <span class="post-meta" id="post-meta"></span>
+        </nav>
+
+        <article class="post-content" id="post-content">
+            <p>Loading...</p>
+        </article>
+    </div>
+
+    <script>
+        async function loadPost() {
+            const params = new URLSearchParams(window.location.search);
+            const slug = params.get('slug');
+
+            if (!slug) {
+                document.getElementById('post-content').innerHTML = '<p>Post not found.</p>';
+                return;
+            }
+
+            try {
+                // Get post metadata
+                const postsRes = await fetch('posts/posts.json');
+                const posts = await postsRes.json();
+                const post = posts.find(p => p.slug === slug);
+
+                if (post) {
+                    document.title = `${post.title} - Abdulla Matar`;
+                    document.getElementById('post-meta').textContent = post.date;
+                }
+
+                // Get markdown content
+                const mdRes = await fetch(`posts/${slug}.md?t=${Date.now()}`);
+                if (!mdRes.ok) throw new Error('Post not found');
+                const md = await mdRes.text();
+
+                document.getElementById('post-content').innerHTML = marked.parse(md);
+            } catch (e) {
+                document.getElementById('post-content').innerHTML = '<p>Post not found.</p>';
+            }
+        }
+        loadPost();
+    </script>
+</body>
+
+</html>

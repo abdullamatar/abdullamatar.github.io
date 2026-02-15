@@ -1,0 +1,20 @@
+[
+  {
+    "slug": "hard-one-liners",
+    "title": "Hard One Liners",
+    "date": "2026-02-15",
+    "description": "A repo compiling mildly interesting and reasonably useful bash one liners"
+  },
+  {
+    "slug": "read-docs-on-av-lab-kb",
+    "title": "Read Docs On Distributed Training",
+    "date": "2026-02-15",
+    "description": "Documentation on a distributed training setup on a SLURM cluster using ray & python"
+  },
+  {
+    "slug": "hello-world",
+    "title": "Hello World",
+    "date": "2026-02-15",
+    "description": "Nothing special"
+  }
+]
